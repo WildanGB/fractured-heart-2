@@ -24,7 +24,6 @@ class StartScreen:
         self.menu_font = pygame.font.Font(UI_FONT, 38)  # Reduced from 42
         self.menu_items = [
             {"text": "Start Game in Endless Mode", "action": "endless"},
-            {"text": "Start Game in Story Mode", "action": "story"},
             {"text": "How to Play", "action": "howto"},
             {"text": "Credits", "action": "credits"},
             {"text": "Quit", "action": "quit"}
@@ -67,11 +66,6 @@ class StartScreen:
             (self.howto_font_small, "For people who enjoy the rush and thrill", HOVER_COLOR),
             (self.howto_font_small, "Get a taste of what mechanics Fractured Heart has to offer", HOVER_COLOR),
             (None, None, None),
-            (self.howto_font_medium, "Story Mode", HOVER_COLOR),
-            (self.howto_font_small, "Embark on a quest to find the fractured heart", HOVER_COLOR),
-            (self.howto_font_small, "Bigger map, New enemies, and Lively NPCs and Dialogs", HOVER_COLOR),
-            (self.howto_font_small, "For people who enjoy exploration and compelling stories", HOVER_COLOR),
-            (self.howto_font_small, "Be part of the living and breathing Fractured Heart world", HOVER_COLOR),
             (None, None, None),
         ]
         self.howto_font_medium = pygame.font.Font(UI_FONT, 28)  # Reduced from 32
@@ -159,8 +153,6 @@ class StartScreen:
                     self.show_howto = True
                 elif action == "endless":
                     return "endless"
-                elif action == "story":
-                    return "story"
                 elif action == "quit":
                     pygame.quit()
                     sys.exit()

@@ -2,11 +2,7 @@ import pygame, sys
 from settings import *
 from start_screen import StartScreen  # Assuming you name this file menu.py
 from game_over import GameOverScreen
-import threading
 from settings import *  # Make sure your constants are available
-
-# Global dictionary for cached assets
-assets = {}
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 
@@ -35,22 +31,11 @@ def show_transition_screen(screen):
         alpha += 8
         pygame.time.delay(30)
 
-def load_assets():
-    global assets
-    # Example: load a floor image and store it in assets.
-    assets['floor'] = pygame.image.load('../assets/images/map assets/game map.png').convert_alpha()
-    assets['player'] = pygame.image.load('../assets/images/main character/player.png').convert_alpha()
-    assets['foliage'] = pygame.image.load('../assets/images/map assets/foliage.png')
-    print("Assets loaded.")
-
-def load_assets_thread():
-    load_assets()
-
 def main():
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Fractured-Heart")
-    icon = pygame.image.load("../assets/images/enemies/tree/idle/0.png")
+    icon = pygame.image.load("../graphics/monsters/bamboo/idle/0.png")
     pygame.display.set_icon(icon)
     clock = pygame.time.Clock()
 
@@ -64,18 +49,7 @@ def main():
     # Main menu setup
     menu = StartScreen(screen)
     in_menu = True
-    game_mode = None  # Will be set to "story" or "endless"
-
-    # Update start menu options to include story mode.
-    # (Ensure that your StartScreen menu_items list in start_screen.py is updated accordingly.)
-    # For example:
-    # self.menu_items = [
-    #     {"text": "Start Game in Story Mode", "action": "story"},
-    #     {"text": "Start Game in Endless Mode", "action": "endless"},
-    #     {"text": "How to Play", "action": "howto"},
-    #     {"text": "Credits", "action": "credits"},
-    #     {"text": "Quit", "action": "quit"}
-    # ]
+    game_mode = None  # Set to "endless" once chosen
 
     while in_menu:
         for event in pygame.event.get():
@@ -83,7 +57,7 @@ def main():
                 pygame.quit()
                 sys.exit()
             result = menu.handle_input(event)
-            if result in ("story", "endless"):
+            if result == "endless":
                 game_mode = result
                 in_menu = False
             elif result == "quit":
@@ -97,15 +71,8 @@ def main():
     if game_mode:
         show_transition_screen(screen)
 
-        # If story mode is selected, run main_story.py
-        if game_mode == "story":
-            import main_story
-            main_story.main()  # Launch the story map without loading/start screens
-            sys.exit()
-        else:
-            # Endless mode: load the regular game as before.
-            from level import Level as LevelClassic
-            level = LevelClassic()
+        from level import Level as LevelClassic
+        level = LevelClassic()
 
 
         running = True
@@ -135,12 +102,8 @@ def main():
                         result = game_over.handle_input(event)
                         if result == "restart":
                             show_transition_screen(screen)
-                            if game_mode == "endless":
-                                from level import Level as LevelClassic
-                                level = LevelClassic()
-                            else:
-                                import main_story
-                                level = main_story.Level()  # Assuming main_story.py defines Level as well
+                            from level import Level as LevelClassic
+                            level = LevelClassic()
                             in_game_over = False
                         elif result == "quit":
                             pygame.quit()
